@@ -13,7 +13,7 @@ rome
 paris
 london
 marseille
-2-5-135-1-who is the hackclub mascot? (pick one)
+2-5-135-1-who are the hackclub mascots? (pick three)
 orpheus
 bob
 heidi
