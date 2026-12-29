@@ -1,11 +1,12 @@
-2
-1-4-2-ques 1
-a
-b (answer)
-c
-d
-2-4-1-ques 2
-a (answer)
-b
-c
-d
+2-test quiz-cheesechair-0
+1-4-2-0-what is the capital of france?
+rome
+paris
+london
+marseille
+2-5-135-1-who is the hackclub mascot? (pick one)
+orpheus
+bob
+heidi
+buster
+dinobox
