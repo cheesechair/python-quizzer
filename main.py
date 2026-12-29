@@ -1,9 +1,27 @@
-file = open("questions.txt", "r")
+quizzes = open("quizzes.txt", "r")
+quizlist = quizzes.readlines()
+quizzes.close()
+print("available quizzes:")
+for i, item in enumerate(quizlist):
+    item = item.strip().split("-")
+    print(str(i + 1) + ". " + item[1] + " (" + item[0] + ")")
+while True:
+    selection = input("which quiz do you want? enter the number of the quiz, or the name of a local file ")
+    try:
+        selection = int(selection)
+        quiz = quizlist[selection - 1].strip().split("-")[0]
+    except:
+        quiz = selection
+    break
+
+
+file = open(quiz, "r")
 line = file.readline()
 questions, title, author, partcred = line.strip().split("-")
 line = file.readline()
 correct = 0
 wrong = 0
+pc = 0
 print("this is " + title + " by " + author + "! there are " + questions + " questions!")
 while line:
     data = line.strip().split("-")
@@ -34,23 +52,31 @@ while line:
             wrong += 1
     else:
         r = 0
+        temppc = 0
         ans.sort()
         guess = list(str(guess))
         guess.sort()
         for item in str(guess):
             if item in ans:
                 r += 1
-        if int(partcred) == 0:
-            if guess == ans:
-                correct += 1
-            else:
-                wrong += 1
-        else:
-            correct += 1 / len(ans) * r
-            wrong += 1 / len(ans) * (len(ans) - r)
         
-        print("you got " + str(r) + "/" + str(len(ans)) + " right!")
+        if guess == ans:
+            correct += 1
+        else:
+            if int(partcred) == 0:
+                wrong += 1
+            else:
+                temppc = 1 / len(ans) * r
+                if temppc == 0:
+                    wrong += 1
+                else:
+                    pc += temppc
+        
+        input("you got " + str(r) + "/" + str(len(ans)) + " right! press enter to continue\n")
     line = file.readline()
 file.close()
-
-print("you got " + str(round(correct, 2)) + " right and " + str(round(wrong, 2)) + " wrong!!")
+if partcred == 0:
+    print("you got " + str(round(correct, 2)) + " right and " + str(round(wrong, 2)) + " wrong!!")
+else:
+    print("you got " + str(correct) + " right, " + str(wrong) + " wrong, and " +  str(round(pc, 2)) + " in partial credit!!!")
+print("thats " + str(round(100 / int(questions) * (correct + pc), 2)) + "%!")
