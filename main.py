@@ -8,22 +8,24 @@ wrong = 0
 while line:
     data = line.strip().split("-")
     num, choices, ans, question = data
-    print(num + ". " + question)
+    print(num + ". " + question + "\n")
     for i in range(int(choices)):
         line = file.readline()
-        print(line.strip())
+        print(str(i + 1) + ". " + line.strip())
     while True:
         try:
             guess = int(input("what is the answer?? (enter an integer) "))
-        except:
+        except ValueError:
             print("please enter an integer!!")
             continue
         break
     if guess == int(ans):
-        input("you got it! press enter to continue")
+        input("you got it! press enter to continue \n")
         correct += 1
     else:
-        input("wrong :-(...  press enter to continue")
+        input("wrong :-(...  press enter to continue \n")
         wrong += 1
     line = file.readline()
 file.close()
+
+print("you got " + str(correct) + " right and " + str(wrong) + " wrong!!")

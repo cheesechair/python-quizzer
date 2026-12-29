@@ -1,11 +1,11 @@
 2
 1-4-2-ques 1
 a
-b
+b (answer)
 c
 d
 2-4-1-ques 2
-a
+a (answer)
 b
 c
 d
