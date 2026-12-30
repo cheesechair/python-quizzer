@@ -99,4 +99,6 @@ while True:
             continue
         else:
             break
+    if end == "y":
+        break
     clear()
