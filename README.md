@@ -68,3 +68,5 @@ would you like to quit?(y/n)
 5. make new quiz (not yet implimented)
 
 i feel like these are pretty self explanatory lol
+
+no ai was used!!
