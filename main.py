@@ -15,16 +15,19 @@ while True:
         item = item.strip().split("-")
         print(str(i + 1) + ". " + item[1] + " (" + item[0] + ")")
     while True:
-        selection = input("which quiz do you want? enter the number of the quiz, or the name of a local file ")
         try:
-            selection = int(selection)
+            selection = int(input("which quiz do you want? enter the number of the quiz, or the name of a local file "))
             quiz = quizlist[selection - 1].strip().split("-")[0]
-        except:
-            quiz = selection
+            file = open(quiz, "r")
+        except ValueError:
+            print("please enter an integer!")
+            continue
+        except FileNotFoundError:
+            print("please enter a valid file name!")
+            continue
         break
     clear()
 
-    file = open(quiz, "r")
     line = file.readline()
     questions, title, author, partcred = line.strip().split("-")
     line = file.readline()
