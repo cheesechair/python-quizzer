@@ -2,6 +2,8 @@
 
 this program takes a text file of questions and quizzes you on them!
 
+![](https://files.catbox.moe/tiunjz.png)
+![](https://files.catbox.moe/6mzmu1.png)
 # usage:
 
 ## quiz files:
