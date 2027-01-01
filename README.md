@@ -69,4 +69,7 @@ would you like to quit?(y/n)
 
 i feel like these are pretty self explanatory lol
 
+# installation
+download the [latest release](https://github.com/cheesechair/python-quizzer/releases/tag/1.0.0) and run make sure you have [python](https://www.python.org/) instaled!! this is a terminal app
+
 no ai was used!!
