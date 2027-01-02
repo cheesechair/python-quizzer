@@ -171,7 +171,11 @@ def editList():
             elif change == "n":
                 continue
     
-            
+#def checker():
+#    clear()
+#    printQuizzes()
+    
+
 
 clear()
 
@@ -182,7 +186,7 @@ while True:
     print("pick an option:")
     print("1. add local file to the quiz list")
     print("2. edit quiz list")
-    print("3. check if quiz is in the right format (not yet implimented)")
+    print("3. check if quiz is in the right format  (not yet implimented)")
     print("4. edit quiz (not yet implimented)")
     print("5. make new quiz (not yet implimented)")
     print("6. quit")
@@ -201,11 +205,11 @@ while True:
     elif choice == 2:
         editList()
     elif choice == 3:
-        checker()
+        print("not yet implimented!")
     elif choice == 4:
-        editQuiz()
+        print("not yet implimented!")
     elif choice == 5:
-        newQuiz()
+        print("not yet implimented!")
     elif choice == 6:
         break
 

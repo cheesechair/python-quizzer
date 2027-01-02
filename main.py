@@ -16,14 +16,16 @@ while True:
         print(str(i + 1) + ". " + item[1] + " (" + item[0] + ")")
     while True:
         try:
-            selection = int(input("which quiz do you want? enter the number of the quiz, or the name of a local file "))
-            quiz = quizlist[selection - 1].strip().split("-")[0]
+            selection = input("which quiz do you want? enter the number of the quiz, or the name of a local file ")
+            if ".txt" in selection:
+                open(selection, "r")
+                quiz = selection
+            else:
+                selection = int(selection)
+                quiz = quizlist[selection - 1].strip().split("-")[0]
             file = open(quiz, "r")
-        except ValueError:
-            print("please enter an integer!")
-            continue
-        except FileNotFoundError:
-            print("please enter a valid file name!")
+        except:
+            print("please enter an integer or valid file name!!")
             continue
         break
     clear()
