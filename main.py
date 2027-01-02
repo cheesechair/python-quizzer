@@ -22,6 +22,9 @@ while True:
                 quiz = selection
             else:
                 selection = int(selection)
+                if selection < 1 or selection > len(quizlist):
+                    print("please enter an option 1-" + str(len(quizlist)) + "!")
+                    continue
                 quiz = quizlist[selection - 1].strip().split("-")[0]
             file = open(quiz, "r")
         except:

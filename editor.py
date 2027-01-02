@@ -171,11 +171,63 @@ def editList():
             elif change == "n":
                 continue
     
-#def checker():
-#    clear()
-#    printQuizzes()
-    
-
+def checker():
+    quizzes = open("quizzes.txt", "r")
+    quizlist = quizzes.readlines()
+    quizzes.close()
+    clear()
+    printQuizzes()
+    while True:
+        try:
+            selection = input("which quiz do you want? enter the number of the quiz, or the name of a local file ")
+            if ".txt" in selection:
+                open(selection, "r")
+                quiz = selection
+            else:
+                selection = int(selection)
+                if selection < 1 or selection > len(quizlist):
+                    print("please enter an option 1-" + str(len(quizlist)) + "!")
+                    continue
+                quiz = quizlist[selection - 1].strip().split("-")[0]
+            file = open(quiz, "r")
+        except:
+            print("please enter an integer or valid file name!!")
+            continue
+        break
+    clear()
+    print(file.read())
+    file.seek(0)
+    lines = file.readlines()
+    print(lines)
+    temp = lines[0].strip().split("-")
+    print(temp)
+    if len(temp) != 4:
+        print("line 1 must have 4 paremeters seperated by dashes! (-)")
+        print("current line:\n\n" + lines[0].strip() +"\n")
+        print("example:\n\n2-test quiz-cheesechair-1\n")
+        print("the parameters are, in order: questions(int), quiz name(string), quiz author(string), and partial credit allowed(int, 0 or 1)")
+        input("enter to go back:")
+        return
+    questions, name, author, partcred = temp
+    try:
+        questions = int(questions)
+        partcred = int(partcred)
+        if partcred != 1 and partcred != 0:
+            int("")
+    except ValueError:
+        print("line questions and partial credit values must be ints, and partial credit must be 1 or 0")
+        print("current line:\n\n" + lines[0].strip() +"\n")
+        print("example:\n\n2-test quiz-cheesechair-1\n")
+        input("enter to go back:")
+        return
+    temp = lines[1].strip().split("-")
+    if len(temp) != 5:
+        print("line 2 must have 5 paremeters seperated by dashes! (-)")
+        print("current line:\n\n" + lines[1].strip() +"\n")
+        print("example:\n\n1-4-2-0-what is the capital of france?\n")
+        print("the parameters are, in order: question number(int), questions choices(int), right answer(s)(int), multiple choice(int), question(string)")
+        input("enter to go back:")
+        return
 
 clear()
 
@@ -205,7 +257,7 @@ while True:
     elif choice == 2:
         editList()
     elif choice == 3:
-        print("not yet implimented!")
+        checker()
     elif choice == 4:
         print("not yet implimented!")
     elif choice == 5:
